@@ -44,6 +44,26 @@
 
     footer{margin:36px 0 14px;color:var(--muted);text-align:center}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+    .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.project-links a {
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--pop);
+}
+
+.project-links a:hover {
+  background: var(--pop);
+  color: var(--bg);
+  text-decoration: none;
+}
   </style>
 </head>
 <body>
@@ -114,6 +134,7 @@ const PROJECTS = [
   title: "My Room: A 3D Interactive Experience",
   type: "p5",
   embed: "https://editor.p5js.org/hongyuchen/full/g-y4qfv3P",
+  github: "https://github.com/hongyuchen2019-web/my-room",
   thumb: "room_3d.png",
   desc: "An interactive 3D room based on my original illustration, combining AI-assisted development and spatial exploration through p5.js WEBGL.",
   tags: ["p5.js", "3D", "WEBGL", "AI"]
@@ -186,9 +207,28 @@ function card(project){
     body.appendChild(tags);
   }
 
+  const links = document.createElement('div');
+links.className = 'project-links';
+
+function addLink(label, url) {
+  if (!url) return;
+  const a = document.createElement('a');
+  a.textContent = label;
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  links.appendChild(a);
+}
+
+if (isP5 && project.embed) {
+  addLink('Play Project', project.embed);
+  addLink('p5.js Code', project.embed.replace('/full/', '/sketches/'));
+}
+
+addLink('GitHub', project.github);
+body.appendChild(links);
   el.appendChild(thumb); el.appendChild(body);
 
-  if(isP5 && project.embed){ el.addEventListener('click', ()=> window.open(project.embed,'_blank')); el.style.cursor='pointer'; }
   if(!isP5 && project.link){ el.addEventListener('click', ()=> window.open(project.link,'_blank')); el.style.cursor='pointer'; }
   return el;
 }
